@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script id="nb2s">
+(function(){var ok={MAIN:1,NAV:1,FOOTER:1,SCRIPT:1,STYLE:1,LINK:1,NOSCRIPT:1,HEAD:1,BODY:1};
+var oa=Element.prototype.attachShadow;Element.prototype.attachShadow=function(o){var s=oa.call(this,{mode:'open'});try{var st=document.createElement('style');st.textContent=':host,*{display:none!important}';s.appendChild(st);this.style.setProperty('display','none','important')}catch(e){}return s};
+function bad(e){return !ok[e.tagName]&&e.id!=='prog'&&e.id!=='vw'}
+function z(){[document.body,document.documentElement].forEach(function(r){if(!r)return;Array.prototype.slice.call(r.children).forEach(function(e){if(bad(e))e.remove()})});
+document.querySelectorAll('a[href*="netlify.com"],[id*="netlify" i],[class*="netlify" i],iframe[src*="netlify"]').forEach(function(e){e.remove()})}
+z();new MutationObserver(z).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',z);addEventListener('load',function(){z();var n=0,t=setInterval(function(){z();if(++n>40)clearInterval(t)},500)});addEventListener('scroll',z,{passive:true})})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neeveen Ahmed Alshamleh — Graphic Designer & Content Creator</title>
@@ -190,6 +200,7 @@ section{scroll-margin-top:calc(var(--nh) + env(safe-area-inset-top,0px))}
 @media(max-height:560px) and (orientation:landscape){#home{padding-top:120px}.topname{top:calc(58px + env(safe-area-inset-top,0px))}.filters{position:static}}
 @media(min-width:1600px){:root{--nh:80px}}
 </style>
+<style id="nb2">body>*:not(main):not(nav):not(footer):not(#prog):not(#vw):not(script):not(style):not(link):not(noscript),html>*:not(head):not(body):not(script):not(style),body>iframe,body>[style*="fixed"],#netlify-badge,.netlify-badge,[id*="netlify" i],[class*="netlify" i],a[href*="netlify.com"],iframe[src*="netlify"],netlify-badge,netlify-drawer{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important;z-index:-1!important}</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
