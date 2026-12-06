@@ -154,6 +154,7 @@ footer{padding:30px 0;text-align:center;font:400 10px var(--sans);letter-spacing
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.mark path{stroke-dashoffset:0}}
 </style>
+<style id="nb">#netlify-badge,.netlify-badge,[id*="netlify" i],[class*="netlify" i],a[href*="netlify.com"],a[href*="netlify.app"][target]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -305,6 +306,12 @@ const nav=$('#nav'),prog=$('#prog'),par=$$('[data-par]'),secs=$$('main section')
 function sc(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle('s',y>40);par.forEach(p=>p.style.transform=`translateY(${y*p.dataset.par}px)`);$$('.wm').forEach(w=>{const r=w.parentElement.getBoundingClientRect();w.style.transform=`translateY(${-r.top*.08}px)`});let id='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});id=({philosophy:'skills',process:'portfolio',clients:'portfolio'})[id]||id;ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}
 addEventListener('scroll',()=>requestAnimationFrame(sc),{passive:true});sc();
 const bg=$('#burger'),lk=$('#links');bg.onclick=()=>{const o=lk.classList.toggle('o');bg.setAttribute('aria-expanded',o)};ls.forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('o');bg.setAttribute('aria-expanded',false)}));
+</script>
+<script>
+(function(){var re=/(powered|deployed|hosted)\s+(by|on|with)\s+netlify/i;
+function z(){document.querySelectorAll('a[href*="netlify.com"],[id*="netlify" i],[class*="netlify" i]').forEach(function(e){if(e.closest('main'))return;e.remove()});
+document.querySelectorAll('body>*:not(main):not(nav):not(footer):not(script):not(style):not(#prog):not(#vw)').forEach(function(e){if(re.test(e.textContent||'')&&e.textContent.length<200)e.remove()})}
+z();new MutationObserver(z).observe(document.documentElement,{childList:true,subtree:true});addEventListener('load',function(){z();setTimeout(z,1500)})})();
 </script>
 </body>
 </html>
